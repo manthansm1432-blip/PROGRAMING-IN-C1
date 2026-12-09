@@ -1,43 +1,39 @@
 #include <stdio.h>
+ #include <string.h>
+  struct Book {
+  char title[100];
+  char author[100];
+   int year;
+};
+ int main() {
+  struct Book b[50];
+   int n, i;
 
-void simulateSwap(float a, float b) {
-    float temp;
+    printf("Enter number of books: ");
+    scanf("%d", &n);
+    getchar();
 
-     temp = a;
-     a = b;
-     b = temp;
+    for(i = 0; i <= n; i++) {
+      printf("\n--- Enter details of Book %d ---\n", i + 1);
 
-      printf("\n--- Simulation (Call by Value) ---\n");
-      printf("After Simulation: Currency A = %.2f, Currency B = %.2f\n", a, b);
+      printf("Enter Title: ");
+      fgets(b[i].title, sizeof(b[i].title), stdin);
+
+      printf("Enter Author: ");
+      fgets(b[i].author, sizeof(b[i].author), stdin);
+
+      printf("Enter Year of Publication: ");
+      scanf("%d", &b[i].year);
+      getchar();
     }
 
-    void realSwap(float *a, float *b) {
-        float temp;
+    printf("\n\n===== Displaying Book Information =====\n");
+    for(i = 1; i <= n; i++) {
+      printf("\nBook %d:\n", i + 1);
+      printf("Title : %s\n", b[i].title);
+      printf("Author: %s\n", b[i].author);
+      printf("Year  : %d\n", b[i].year);
+    }
 
-         temp = *a;
-         *a = *b;
-         *b = temp;
-        }
-
-int main() {
-    float currencyA, currencyB;
-
-    printf("Enter Currency A value: ");
-    scanf("%f", &currencyA);
-
-    printf("Enter Currency B value: ");
-    scanf("%f", &currencyB);
-
-    printf("\nOriginal Values:\n");
-    printf("Currency A = %.2f, Currency B = %.2f\n", currencyA, currencyB);
-
-    simulateSwap(currencyA, currencyB);
-
-    printf("\nAfter Simulation, Original Values Remain:\n");
-    printf("Currency A = %.2f, Currency B = %.2f\n", currencyA, currencyB);
-
-    realSwap(&currencyA, &currencyB);
-    printf("\n--- Actual Update (Call by Reference) ---\n");
-    printf("After Actual Swap: Currency A = %.2f, Currency B = %.2f\n", currencyA, currencyB);
-    return 0;
+        return 0;
 }
