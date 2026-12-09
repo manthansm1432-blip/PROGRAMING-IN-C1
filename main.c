@@ -1,15 +1,38 @@
 #include <stdio.h>
-#include <math.h>
-int main( ){
-    int year;
-    printf("the year is:");
-    scanf("%d",&year);
+ int main() {
+  char first[50], last[50], full[120];
+   int i = 0, j = 0, length = 0;
 
-    if((year%400 == 0)||(year%4==0 && year%100!=0)){
-      printf("it is leap year");
-      }
-    else{
-    printf("it is no a leap year");
+   printf("Enter First Name: ");
+   scanf("%s", first);
+
+   printf("Enter Last Name: ");
+   scanf("%s", last);
+
+    while (first[i] != '\0') {
+        full[length++] = first[i++];
     }
+
+    full[length++] = ' ';
+
+     i = 0;
+     while (last[i] != '\0') {
+        full[length++] = last[i++];
+    }
+
+    full[length] = '\0';
+
+    int count = 0;
+    while (full[count] != '\0') {
+        count++;
+    }
+
+    printf("\nFull Name: %s\n", full);
+    printf("Length of Full Name: %d\n", count);
+
+     if (count > 20)
+     printf("Warning: Name too long for screen!\n");
+    else
+    printf("Name fits on screen.\n");
     return 0;
 }
